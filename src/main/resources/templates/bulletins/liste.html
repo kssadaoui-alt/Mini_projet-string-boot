@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des Bulletins</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            margin:40px;
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:30px;
+        }
+
+        table{
+            width:100%;
+            border-collapse: collapse;
+        }
+
+        th,td{
+            border:1px solid black;
+            padding:10px;
+            text-align:center;
+        }
+
+        th{
+            background:#f2f2f2;
+        }
+
+        a{
+            text-decoration:none;
+            color:blue;
+            font-weight:bold;
+        }
+
+        .admis{
+            color:green;
+            font-weight:bold;
+        }
+
+        .non-admis{
+            color:red;
+            font-weight:bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h2>Liste des Bulletins</h2>
+
+<table>
+
+    <thead>
+
+    <tr>
+        <th>Étudiant</th>
+        <th>Moyenne</th>
+        <th>Résultat</th>
+        <th>Bulletin</th>
+    </tr>
+
+    </thead>
+
+    <tbody>
+
+    <tr th:each="bulletin : ${bulletins}">
+
+        <!-- Nom étudiant -->
+        <td th:text="${bulletin.etudiant.nom}"></td>
+
+        <!-- Moyenne -->
+        <td th:text="${bulletin.moyenne}"></td>
+
+        <!-- Résultat -->
+        <td>
+
+            <span th:if="${bulletin.admis}" class="admis">
+                Admis
+            </span>
+
+            <span th:unless="${bulletin.admis}" class="non-admis">
+                Non Admis
+            </span>
+
+        </td>
+
+        <!-- Lien détail bulletin -->
+        <td>
+
+            <a th:href="@{'/bulletins/' + ${bulletin.etudiant.id}}">
+                Voir Bulletin
+            </a>
+
+        </td>
+
+    </tr>
+
+    </tbody>
+
+</table>
+
+</body>
+</html>
